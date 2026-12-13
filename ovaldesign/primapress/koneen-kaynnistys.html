@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koneen käynnistys</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 2.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+    }
+
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .progress-badge {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .step-card.completed {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .screenshot {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #1e293b;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-content {
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .step-card.completed .step-number {
+      background: var(--success);
+    }
+
+    .step-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .step-card.completed .step-text {
+      color: #14532d;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>Koneen käynnistys</h1>
+      <span class="progress-badge" id="progressText">0 / 2 valmis</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Vaihe 1 -->
+    <article class="step-card" onclick="toggleStep(this)" role="button" tabindex="0" aria-pressed="false">
+      <img class="screenshot" src="assets/images/notready.jpg" alt="Kuvakaappaus: Pääkytkin I-asennossa">
+      <div class="step-content">
+        <div class="step-number">1</div>
+        <p class="step-text">Käännä koneen sivussa oleva pääkytkin I-asentoon.</p>
+      </div>
+    </article>
+
+    <!-- Vaihe 2 -->
+    <article class="step-card" onclick="toggleStep(this)" role="button" tabindex="0" aria-pressed="false">
+      <img class="screenshot" src="assets/images/ready.jpg" alt="Kuvakaappaus: Ohjauspaneelin vihreä käynnistyspainike">
+      <div class="step-content">
+        <div class="step-number">2</div>
+        <p class="step-text">Paina ohjauspaneelin vihreää START-painiketta kahden sekunnin ajan.</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function toggleStep(card) {
+      const isCompleted = card.classList.toggle('completed');
+      card.setAttribute('aria-pressed', isCompleted);
+
+      const numBadge = card.querySelector('.step-number');
+      const index = Array.from(document.querySelectorAll('.step-card')).indexOf(card) + 1;
+      numBadge.textContent = isCompleted ? '✓' : index;
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = document.querySelectorAll('.step-card').length;
+      const done = document.querySelectorAll('.step-card.completed').length;
+      document.getElementById('progressText').textContent = `${done} / ${total} valmis`;
+    }
+
+    document.querySelectorAll('.step-card').forEach(card => {
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleStep(card);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
