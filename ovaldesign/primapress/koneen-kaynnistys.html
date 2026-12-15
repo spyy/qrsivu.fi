@@ -71,6 +71,41 @@
       gap: 1rem;
     }
 
+    /* Selite-osio */
+    .legend-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      align-items: center;
+      gap: 0.875rem;
+      padding: 0.75rem 1rem;
+    }
+
+    .legend-row + .legend-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #1e293b;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .legend-text {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
     .step-card {
       background: var(--surface);
       border: 2px solid var(--border);
@@ -143,12 +178,34 @@
   </header>
 
   <main>
+    <!-- Selite -->
+    <section class="legend-card" aria-label="Symbolien selitykset">
+      <div class="legend-row">
+        <svg class="legend-thumb" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vihreä virtapainike">
+          <rect width="64" height="64" fill="#1e293b"/>
+          <circle cx="32" cy="32" r="20" fill="#22c55e"/>
+          <path d="M32 18v12" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M23.5 23.5a12 12 0 1 0 17 0" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <p class="legend-text"><strong>Vihreä virtapainike:</strong> Kone on valmiustilassa (pois päältä).</p>
+      </div>
+      <div class="legend-row">
+        <svg class="legend-thumb" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Punainen virtapainike">
+          <rect width="64" height="64" fill="#1e293b"/>
+          <circle cx="32" cy="32" r="20" fill="#ef4444"/>
+          <path d="M32 18v12" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M23.5 23.5a12 12 0 1 0 17 0" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <p class="legend-text"><strong>Punainen virtapainike:</strong> Kone on käynnissä.</p>
+      </div>
+    </section>
+
     <!-- Vaihe 1 -->
     <article class="step-card" onclick="toggleStep(this)" role="button" tabindex="0" aria-pressed="false">
       <img class="screenshot" src="assets/images/notready.jpg" alt="Kuvakaappaus: Pääkytkin I-asennossa">
       <div class="step-content">
         <div class="step-number">1</div>
-        <p class="step-text">Käännä koneen sivussa oleva pääkytkin I-asentoon.</p>
+        <p class="step-text">Paina vasemmassa yläreunassa olevaa virta painiketta (vihreä)</p>
       </div>
     </article>
 
@@ -157,7 +214,7 @@
       <img class="screenshot" src="assets/images/ready.jpg" alt="Kuvakaappaus: Ohjauspaneelin vihreä käynnistyspainike">
       <div class="step-content">
         <div class="step-number">2</div>
-        <p class="step-text">Paina ohjauspaneelin vihreää START-painiketta kahden sekunnin ajan.</p>
+        <p class="step-text">Kone on käynnissä kun virta painike on punainen</p>
       </div>
     </article>
   </main>
